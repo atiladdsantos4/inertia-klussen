@@ -3,6 +3,7 @@ import laravel from 'laravel-vite-plugin';
 import { bunny } from 'laravel-vite-plugin/fonts';
 //import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+import { readFileSync } from 'node:fs';
 
 export default defineConfig({
     base: './',
@@ -21,6 +22,7 @@ export default defineConfig({
         laravel({
             input: ['resources/css/app.css', 'resources/js/app.jsx'],
             refresh: true,
+            buildDirectory: process.env.VITE_APP_ENV === 'DEV' ? 'build-dev' : 'build',
             fonts: [
                 bunny('Instrument Sans', {
                     weights: [400, 500, 600],
@@ -31,21 +33,25 @@ export default defineConfig({
         //tailwindcss(),
     ],
     server: {
-        cors: true, // This is equivalent to origin: '*'
-        host: '0.0.0.0', //allow all network interfaces
-        //https: true,
-        //host: 'untrumpeted-charmingly-freddy.ngrok-free.dev',
-        allowedHosts: ['untrumpeted-charmingly-freddy.ngrok-free.dev','jemosistemas-domain.com'],
+        cors: true,
+        host: '0.0.0.0',
+        https: {
+            key: readFileSync('./certificates/klussen-domain.com-key.pem'),
+            cert: readFileSync('./certificates/klussen-domain.com.pem'),
+        },
+        allowedHosts: [
+            'untrumpeted-charmingly-freddy.ngrok-free.dev',
+            'klussen-domain.com',
+        ],
+
         watch: {
             ignored: ['**/storage/framework/views/**'],
         },
-        hmr:{
-           //port:80,
-           //clientPort:80,
-           host: ['jemosistemas-domain.com'], //allow listen by this domains
-        }
-        // hmr: {
-        //      host: ['jemosistemas-domain.com'], //allow listem by this domains
-        // },
+
+        hmr: {
+            host: 'klussen-domain.com',
+            protocol: 'wss',
+            clientPort: 5173,
+        },
     },
 });

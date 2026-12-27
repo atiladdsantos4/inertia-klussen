@@ -82,6 +82,23 @@ class Proposta extends Model
     {
         parent::boot();
 
+        self::saving(function ($model) {
+            $camposJson = [
+                'prc_itens',
+            ];
+
+            foreach ($camposJson as $campo) {
+                $valor = $model->getAttribute($campo);
+
+                if (is_string($valor)) {
+                    $model->setAttribute(
+                        $campo,
+                        json_decode($valor, true, 512, JSON_THROW_ON_ERROR)
+                    );
+                }
+            }
+        });
+
         self::creating(function($model){//before create
             $model->prc_created_at = date("Y-m-d H:i:s.u");
             $model->prc_updated_at = date("Y-m-d H:i:s.u");

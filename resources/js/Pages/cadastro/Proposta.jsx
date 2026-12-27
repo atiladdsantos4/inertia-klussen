@@ -230,17 +230,32 @@ const Proposta = (props) => {
                    let ckag = result_proposta.data.data.prc_email.coe_email_agradecimento == 1 ? true : false
                    setStatusemailagradecimento(ckag)
                    setDataenvioagradecimento(result_proposta.data.data.prc_email.coe_data_agradecimento)
-                   let vetitens = []
-                   console.log(result_proposta.data.data.prc_itens)
-                   if(result_proposta.data.data.prc_itens != null){
-                     let string = JSON.parse(result_proposta.data.data.prc_itens)
-                     string["meta"].map((item,index)=>{
-                       vetitens.push(item)
-                     })
-                     console.log(vetitens)
-                     setListaser(vetitens)
-                     //setFolder(string["meta"][0].imagem)
-                   }
+                   const dadositem = result_proposta.data.data.prc_itens
+                   setListaser(dadositem?.meta ?? [])
+                //    let vetitens = []
+
+                //    if (result_proposta.data.data.prc_itens != null) {
+                //         let dados = result_proposta.data.data.prc_itens
+
+                //         dados.meta.map((item, index) => {
+                //             vetitens.push(item)
+                //         })
+
+                //         console.log(vetitens)
+                //         setListaser(vetitens)
+                //    }
+
+                   //    let vetitens = []
+                //    console.log(result_proposta.data.data.prc_itens)
+                //    if(result_proposta.data.data.prc_itens != null){
+                //      let string = JSON.parse(result_proposta.data.data.prc_itens)
+                //      string["meta"].map((item,index)=>{
+                //        vetitens.push(item)
+                //      })
+                //      console.log(vetitens)
+                //      setListaser(vetitens)
+                //      //setFolder(string["meta"][0].imagem)
+                //    }
                    let dados = result_cliente.data.data.filter((item)=> item.cli_id_cli == result_proposta.data.data.prc_id_cli)
                    setEmail(dados[0].cli_email)
                    setNomecliente(dados[0].cli_nome)
